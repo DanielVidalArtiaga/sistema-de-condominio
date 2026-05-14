@@ -1,4 +1,3 @@
-
 # Solicitud de construcción de sistema de administración de edificio.
 
 - Un administrador de un edificio me solicito crear un sistema para llevar el orden y manejar de mejor manera la gestión administrativa del condominio (edificio).
@@ -8,23 +7,23 @@ En cuanto al registro de los servicios básicos, trabajos externos y mantenimien
 
 
 # 1. Concepción
-Problema: Gestión manual/desordenada de colaboradores turnos y horas extras. Pagos y gastos del edificio.
-Objetivo:
-Centralizar y automatizar el control administrativo del edificio.
-Alcance inicial:
-•	Gestión de colaboradores (turnos, horas, remuneraciones) 
-•	Gestión de propietarios/departamentos 
-•	Control de gastos comunes (mensual) 
-•	Registro de gastos (servicios, mantenciones, trabajos externos) 
-•	sistema web (acceso centralizado) 
+Problema: Gestión manual/desordenada de colaboradores turnos y horas extras. Pagos y gastos del edificio.  
+Objetivo:  
+Centralizar y automatizar el control administrativo del edificio.  
+Alcance inicial:  
+•	Gestión de colaboradores (turnos, horas, remuneraciones)  
+•	Gestión de propietarios/departamentos   
+•	Control de gastos comunes (mensual)  
+•	Registro de gastos (servicios, mantenciones, trabajos externos)  
+•	sistema web (acceso centralizado)   
 
 ________________________________________
 
 # 2. Indagación
-•	¿Cómo se calculan exactamente las remuneraciones? 
-Respuesta: Las remuneración se basan en el cumplimiento del contrato, este está realizado según el rol de los colaboradores, mayordomo, conserjes, auxiliares, mantención. Esto se realiza mediante libros de asistencia.
+•	¿Cómo se calculan exactamente las remuneraciones?   
+Respuesta: Las remuneración se basan en el cumplimiento del contrato, este está realizado según el rol de los colaboradores, mayordomo, conserjes, auxiliares, mantención. Esto se realiza mediante libros de asistencia.  
 Mantención y auxiliares cumplimiento de horario de lunes viernes de 8:30 a 18:30 con 1 hora de colación (todas las liquidaciones consideran 30 dias), si se requiere horas extras se le solicitaran las cuales fuera de horario son pagadas al 50% pero para días festivos al 100%.
-En cuanto al rol de conserje, las horas serán solicitadas por el administrador o en su defecto por el mayordomo, si se requiere cubrir turnos de los demás conserjes.
+En cuanto al rol de conserje, las horas serán solicitadas por el administrador o en su defecto por el mayordomo, si se requiere cubrir turnos de los demás conserjes.  
 •	¿Cómo se calculan los gastos comunes?
 Respuesta: Los gastos comunes son de un valor fijo, el cual sube anualmente según el IPC anual.
 
@@ -55,7 +54,7 @@ Mayordomo / administrativo:
 
 Contador (si aplica):  
 •	Revisar/reportes financieros (ingresos/egresos) 
-•	Validar pagos  
+•	Validar pagos (conciliaciones)  
 
 Administrador y Usuario básico (mayordomo)
 ________________________________________
@@ -69,12 +68,25 @@ ________________________________________
 ________________________________________
 
 # 6. Requerimientos No funcionales
-**Seguridad:** acceso mediante autenticación (usuario/contraseña) con control por roles.  
-**Disponibilidad:** el sistema debe estar disponible al menos en horario laboral (lunes a viernes).  
-**Usabilidad:** interfaz simple e intuitiva, sin necesidad de capacitación técnica.  
-**Rendimiento:** el sistema debe responder consultas en menos de 3 segundos.  
+
+**Autenticación y autorización:** acceso mediante autenticación (usuario/contraseña) con control por roles.  
+
+**Auditoría y modificaciones:** El sistema debe mantener trazabilidad sobre los cambios realizados en la información crítica.  
+
+**Disponibilidad:** El sistema debe encontrarse operativo durante los horarios de administración del edificio.  
+
+**Rendimiento:** El sistema debe responder de forma eficiente ante consultas y registros administrativos.    
+
+**Usabilidad en transacciones:** El sistema debe poseer una interfaz simple e intuitiva para facilitar el registro y consulta de información.    
+ 
+**Manejo de errores:** El sistema debe gestionar errores de forma controlada y comprensible para el usuario.  
+
+**Restricción de usabilidad:** El sistema debe limitar funcionalidades según el tipo de usuario autenticado.  
+
 **Persistencia:** los datos deben almacenarse en base de datos relacional.  
+
 **Respaldo:** copias de seguridad periódicas de la información.  
+
 
 ## RNF1 — Autenticación y autorización
 
@@ -88,10 +100,9 @@ Administrador
 Mayordomo
 Contador (opcional)
 Cierre de sesión seguro.
-Restricción de acceso a módulos según permisos.
-Objetivo:
+Restricción de acceso a módulos según permisos.  
 
-Proteger la información sensible del edificio y evitar accesos no autorizados.
+**Objetivo:** Proteger la información sensible del edificio y evitar accesos no autorizados.
 
 ## RNF2 — Auditoría y modificaciones
 
@@ -108,10 +119,9 @@ gastos
 colaboradores
 departamentos
 Solo usuarios autorizados podrán modificar registros críticos.
-El sistema debe permitir identificar cambios incorrectos o manipulaciones.
-Objetivo:
+El sistema debe permitir identificar cambios incorrectos o manipulaciones.  
 
-Garantizar control administrativo, transparencia y seguimiento de operaciones.
+**Objetivo:** Garantizar control administrativo, transparencia y seguimiento de operaciones.
 
 ## RNF3 — Disponibilidad
 
@@ -123,10 +133,9 @@ lunes a viernes
 horario laboral
 Capacidad de recuperación ante fallos menores.
 Respaldo periódico de la base de datos.
-Acceso desde red local o internet según configuración del administrador.
-Objetivo:
+Acceso desde red local o internet según configuración del administrador.  
 
-Permitir continuidad operativa y acceso constante a la información administrativa.
+**Objetivo:** Permitir continuidad operativa y acceso constante a la información administrativa.
 
 ## RNF4 — Rendimiento
 
@@ -140,10 +149,9 @@ colaboradores
 pagos
 gastos
 reportes
-Generación de reportes en tiempos razonables.
-Objetivo:
+Generación de reportes en tiempos razonables.  
 
-Evitar lentitud en procesos administrativos y mejorar la productividad.
+**Objetivo:** Evitar lentitud en procesos administrativos y mejorar la productividad.
 
 ## RNF5 — Usabilidad en transacciones
 
@@ -157,10 +165,9 @@ Confirmación de operaciones importantes:
 pagos
 eliminación
 modificaciones
-Diseño orientado a usuarios sin conocimientos técnicos avanzados.
-Objetivo:
+Diseño orientado a usuarios sin conocimientos técnicos avanzados.  
 
-Reducir errores operacionales y facilitar el aprendizaje del sistema.
+**Objetivo:** Reducir errores operacionales y facilitar el aprendizaje del sistema.
 
 ## RNF6 — Manejo de errores
 
@@ -174,10 +181,9 @@ acceso denegado
 fallas de conexión
 Validación de datos antes de guardar información.
 Prevención de caídas del sistema por errores de usuario.
-Registro interno de errores críticos para soporte técnico.
-Objetivo:
+Registro interno de errores críticos para soporte técnico.  
 
-Mantener estabilidad del sistema y mejorar la experiencia del usuario.
+**Objetivo:** Mantener estabilidad del sistema y mejorar la experiencia del usuario.
 
 ## RNF7 — Restricción de usabilidad
 
@@ -192,18 +198,18 @@ Usuarios sin permisos no podrán:
 eliminar registros críticos
 modificar pagos
 acceder a reportes financieros
-Restricción de acceso directo mediante URL.
-Objetivo:
+Restricción de acceso directo mediante URL.  
 
-Mantener seguridad, integridad y control de las operaciones administrativas.
+**Objetivo:** Mantener seguridad, integridad y control de las operaciones administrativas.  
+
 ________________________________________
 # 7. QFD aplicado al proyecto
-**Necesidades del cliente (lo que indico el administrador)**
-•	Control de colaboradores y remuneraciones 
-•	Control de gastos comunes 
-•	Registro de gastos del edificio 
-•	Orden administrativo 
-•	Reportes claros
+**Necesidades del cliente (lo que indico el administrador)**  
+•	Control de colaboradores y remuneraciones   
+•	Control de gastos comunes   
+•	Registro de gastos del edificio   
+•	Orden administrativo   
+•	Reportes claros  
 
 **Funcionalidades derivadas**
 •	Registrar colaboradores 
